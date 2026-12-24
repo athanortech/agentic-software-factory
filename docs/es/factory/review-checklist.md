@@ -1,3 +1,5 @@
+[English](../../../factory/review-checklist.md) | **Español**
+
 # Checklist del revisor
 
 > Objetivo: decidir "cambios pedidos" o "listo para aprobar" leyendo lo menos posible. Síguelo en orden y detente en el primer "no".
@@ -6,7 +8,7 @@
 
 | # | Pregunta | Cómo se revisa | Si es "no" |
 |---|---|---|---|
-| 1 | ¿La CI está en verde, incluidas las pruebas de punta a punta? | `gh pr checks`; un trabajo saltado o cancelado no es verde | Devolver sin leer más |
+| 1 | ¿La CI está en verde, incluidas las pruebas de punta a punta? | `gh pr checks`; un trabajo saltado o cancelado no es verde. Excepción: en un PR de "solo pruebas", las pruebas nuevas deben fallar, y solo ellas | Devolver sin leer más |
 | 2 | ¿La prueba de aceptación es la del encargo, sin cambios? | Compárala con el issue; ningún otro archivo de `tests/acceptance/` cambió (salvo que el issue sea para cambiar esa prueba), y no se agregó ni cambió ningún archivo de configuración de pruebas (`conftest.py`, `pytest.ini`...) que el encargo no pida | Rechazar |
 | 3 | ¿Tocó solo lo permitido? | Lista de archivos contra "Archivos que puedes tocar" | Pedir que saque lo demás |
 | 4 | ¿No hay pruebas saltadas o desactivadas? | Buscar en el diff `skip`, `xfail`, `pytest.mark`, `.skip(`, `xit(` nuevos | Devolver |

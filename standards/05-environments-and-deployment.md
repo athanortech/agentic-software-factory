@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/standards/05-environments-and-deployment.md)
+
 # Environments, configuration, deployment and operations
 
 ## Three environments

@@ -1,3 +1,5 @@
+[English](../../../standards/03-testing.md) | **Español**
+
 # Pruebas
 
 ## Tipos de prueba (pirámide de pruebas)
@@ -26,3 +28,4 @@
 13. **Lo que no corrió no está aprobado.** Un control cancelado, saltado o cortado es un vacío, no un verde. En GitHub, un trabajo saltado por una condición (`if:`) informa éxito, así que los trabajos obligatorios no llevan condiciones que puedan saltarlos, y el revisor comprueba que de verdad corrieron.
 14. **Una prueba inestable no sirve de criterio.** Cada prueba de aceptación nueva corre dos veces con el mismo código. Si el resultado cambia, la prueba se corrige antes de usarla.
 15. **Los cambios críticos llevan un caso oculto.** El revisor prueba un caso de la misma regla escrita que no estaba en el issue. Si falla, puede que el agente haya programado solo para la prueba que veía. El caso nunca agrega un requisito nuevo, y después se suma a las pruebas de aceptación.
+16. **Un servicio simulado se comprueba contra el real.** Las pruebas pueden simular un servicio externo, pero al menos una comprobación corre contra el servicio real, o su ambiente de pruebas, antes de aceptar el cambio. Si la simulación acepta lo que el real rechaza, todas las pruebas pasan y el producto igual falla.

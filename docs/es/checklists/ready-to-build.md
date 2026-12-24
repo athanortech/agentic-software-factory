@@ -1,3 +1,5 @@
+[English](../../../checklists/ready-to-build.md) | **Español**
+
 # Checklist: Listo para construir (antes de entregar trabajo a un Agente de código)
 
 **Diseño**

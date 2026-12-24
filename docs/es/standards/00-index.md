@@ -1,3 +1,5 @@
+[English](../../../standards/00-index.md) | **Español**
+
 # Estándares técnicos
 
 > Reglas de la casa para todo proyecto con código. Se basan en estándares públicos de uso extendido. Versiones revisadas en diciembre de 2026.

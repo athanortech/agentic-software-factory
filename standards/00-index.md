@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/standards/00-index.md)
+
 # Technical standards
 
 > House rules for every project with code. They are based on widely used public standards. Versions checked in December 2026.

@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/checklists/before-release.md)
+
 # Checklist: Before releasing to production
 
 **Functional**
@@ -11,7 +13,7 @@
 - [ ] Secrets in the secrets manager; none in the repository.
 - [ ] Encryption in transit and at rest enabled.
 - [ ] External penetration test (for products sold to customers).
-- [ ] Agent and bot accounts reviewed: least privilege, no expired credentials about to stop deployments.
+- [ ] Agent and bot accounts reviewed: least privilege, no credential expired or about to expire.
 
 **Operations**
 - [ ] Automatic backups configured and a restore tested.

@@ -1,3 +1,5 @@
+[English](../../../factory/metrics.md) | **Español**
+
 # Métricas de la fábrica
 
 Tres números, una fila por mes y proyecto. Si cambia un modelo a mitad de mes, se abre otra fila.

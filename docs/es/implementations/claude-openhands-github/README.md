@@ -1,3 +1,5 @@
+[English](../../../../implementations/claude-openhands-github/README.md) | **Español**
+
 # Perfil de referencia: Claude Code como revisor, OpenHands como Agente de código, GitHub como capa de coordinación
 
 > Una forma concreta de operar la fábrica genérica descrita en [`../../factory/`](../../factory/README.md). Otros agentes y plataformas pueden cumplir los mismos roles.
@@ -8,7 +10,7 @@ Este perfil aplica la idea central de la fábrica: **un modelo diseña, ordena y
 
 - **Claude piensa.** Como Arquitecto IA / Revisor, Claude Code diseña, escribe las especificaciones, divide el trabajo en paquetes acotados, escribe o revisa las pruebas de aceptación y revisa cada pull request.
 - **OpenHands ejecuta.** Uno o más modelos económicos, trabajando con [OpenHands](https://github.com/OpenHands/OpenHands), toman los paquetes de trabajo desde los issues de GitHub, escriben el código, ejecutan las pruebas y abren pull requests. Puedes empezar con un solo modelo; una división habitual es uno para el código y otro para la revisión automática.
-- **Se ahorran créditos.** Escribir código se lleva una gran parte de los créditos de un modelo de frontera. Pasarla a modelos económicos deja los créditos de Claude para el diseño, la especificación y la revisión, donde su criterio importa más, y permite que el líder lleve varios proyectos en paralelo.
+- **Los créditos van donde importa el criterio.** Escribir código se lleva una gran parte de los créditos de un modelo de frontera. Pasarla a modelos económicos deja los créditos de Claude para el diseño, la especificación y la revisión, donde su criterio importa más, y permite que el líder lleve varios proyectos en paralelo.
 - **El control se mantiene alto.** La puerta de calidad (pruebas de aceptación protegidas, CI real de punta a punta y aprobación humana del merge) hace mucho más difícil que un trabajo que no cumple la especificación llegue a `main`, sin importar qué modelo lo escribió.
 
 ## Qué tienes que construir
@@ -28,6 +30,8 @@ Este repositorio documenta el perfil; **no trae la automatización que conecta G
 | Opcional: hacer una revisión automática de los PR con la etiqueta `openhands-review` | Una primera pasada antes del Arquitecto IA / Revisor |
 
 OpenHands tiene sus propias integraciones con GitHub, que pueden cubrir parte de esta lista. Revisa su documentación vigente antes de escribir la tuya. Si todavía no quieres construir la automatización, empieza con el método y la puerta de calidad, y lanza el agente a mano para cada issue.
+
+Cómo debe comportarse, paso a paso, y cómo demostrarlo antes de confiar: [`automation-design.md`](../../factory/automation-design.md).
 
 ## Asignación de roles
 

@@ -1,3 +1,5 @@
+[English](../../../factory/connecting-a-repo.md) | **Español**
+
 # Conectar un repositorio a la fábrica
 
 > Sirve para cualquier repositorio y lenguaje. No se crea una fábrica nueva. `<repo>` = `owner/name`.
@@ -15,7 +17,7 @@
 
 ## Paso 3: etiquetas
 
-Los nombres de las etiquetas son un ejemplo; usa los nombres que escucha tu fábrica.
+Los nombres de las etiquetas son un ejemplo; usa los nombres que escucha tu fábrica. `agent-ready` inicia el trabajo y `agent-failed` avisa de un fallo. `agent-review` solo se usa si tienes una revisión automática; si no la tienes, créala igual o pasa tu propia lista a `check-repo.sh` con `--labels`.
 
 ```bash
 gh label create agent-ready -R <repo> --color 0E8A16 --description "Encargo listo para la fábrica"
@@ -34,7 +36,7 @@ No tomes ningún issue sin la etiqueta agent-ready.
 ```
 
 ## Paso 7: puerta de calidad mínima
-Adáptala al lenguaje del proyecto; las exigencias no cambian.
+Adáptala al lenguaje del proyecto; las exigencias no cambian. Los archivos para copiar y los comandos están en [Instala la puerta de calidad](../guides/quality-gate-setup.md).
 
 1. **Protección:** `CODEOWNERS` deja al Líder humano como dueño de todo el repositorio (`*`) y nombra una por una las rutas críticas: `.github/`, `/tests/acceptance/`, la configuración de las pruebas (`conftest.py`, `pytest.ini`...) y los scripts de verificación. `main` exige CI en verde, revisión del dueño y al menos una aprobación, que se anula cuando llegan commits nuevos (ver [configuración mínima](../standards/01-repository-and-branches.md#configuración-mínima-en-github)).
 2. **CI real:** las pruebas corren con los servicios que usa el producto (base de datos incluida). Una prueba saltada no cuenta como verde.

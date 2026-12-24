@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/standards/07-automated-controls.md)
+
 # Automated controls
 
 What does not block the merge is only a recommendation. These controls run on every PR.
@@ -12,6 +14,8 @@ What does not block the merge is only a recommendation. These controls run on ev
 | **Style** | Common mistakes, types and format | Yes | The language's own (ruff, tsc, eslint) | |
 | **PR title** | That it follows Conventional Commits | Yes | A regular expression | [`02-commits-and-versions.md`](02-commits-and-versions.md) |
 | **PR size** | More than 400 changed lines, not counting generated files | No, it warns | A count of the diff | [`01-repository-and-branches.md`](01-repository-and-branches.md), 5 |
+
+A ready-to-copy version for Python is in [`../examples/quality-gate/ci-python.yml`](../examples/quality-gate/ci-python.yml). It covers the seven that block.
 
 ## Rules
 1. **The job name starts with the control name** (`Secrets (gitleaks)`), so its presence can be checked. [`scripts/check-repo.sh`](../scripts/check-repo.sh) looks for these names; use `--controls` if yours are different.

@@ -1,3 +1,5 @@
+[English](../../../factory/cost-control.md) | **Español**
+
 # Control de costos: reglas para el Arquitecto IA / Revisor
 
 1. **No escribir el código del WP.** Solo pruebas de aceptación cortas, el encargo y los comentarios de revisión.

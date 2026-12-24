@@ -1,3 +1,5 @@
+[English](../../../standards/01-repository-and-branches.md) | **Español**
+
 # Repositorio, ramas y revisiones
 
 **Herramienta:** Git, con repositorios en GitHub. Las mismas reglas aplican a otros hosts con funciones equivalentes.

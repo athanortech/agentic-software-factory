@@ -1,3 +1,5 @@
+**English** | [Español](../../docs/es/implementations/claude-code/best-practices.md)
+
 # Reference profile: best practices when working with Claude
 
 1. **One claude.ai project per system**, with the main documents loaded (DECISIONS, specification).

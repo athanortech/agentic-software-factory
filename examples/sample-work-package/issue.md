@@ -70,7 +70,7 @@ def test_R012_dates_and_long_numbers_are_unchanged():
 - masking.py (new)
 - tests/unit/ (new unit tests)
 - tests/acceptance/test_wp_01.py (create only, exactly as given above)
-- CHANGELOG.md
+- README.md and CHANGELOG.md
 
 ## Out of scope (do not touch)
 - Detection of names, addresses or national ID numbers

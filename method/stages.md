@@ -2,18 +2,18 @@
 
 # The 9 stages of a project
 
-> A software development life cycle (SDLC) for work done with AI agents. Each stage has a **deliverable** and a **gate**: you do not move to the next stage until the gate is met. Templates are in [`../templates/`](../templates/).
+> A software development life cycle (SDLC) for work done with AI agents. Each stage has a **deliverable** and a **gate**: you do not move to the next stage until the gate is met. Templates are in [`../templates/`](../templates/), and texts to paste into your AI assistant for each design stage are in [`../guides/design-prompts.md`](../guides/design-prompts.md).
 
 | # | Stage | Question | Deliverable | Gate to move on | Who |
 |---|---|---|---|---|---|
 | 1 | **Vision** | What is it, for whom and why? | `01_Vision.md` | The Human Lead approves it | Human Lead decides; AI Architect writes |
-| 2 | **Requirements** | What does each person who uses it need? | `03_Requirements.md` (actors, roles and user stories) | Every role has its stories; the Human Lead approves them | AI Architect proposes; Human Lead decides |
+| 2 | **Requirements** | What does each person who uses it need? | `02_Requirements.md` (actors, roles and user stories) | Every role has its stories; the Human Lead approves them | AI Architect proposes; Human Lead decides |
 | 3 | **Validation** | Does the design hold up against a real case? | A simulated end-to-end functional test | Gaps found are fixed or recorded | AI Architect simulates; Human Lead reviews |
 | 3b | **Exploratory prototype** (optional) | What do we need to see working before we can decide? | `Prototypes/<name>.md` with the answer | The question is answered and the decision is in `DECISIONS.md` | AI Architect proposes; Human Lead decides whether to do it |
 | 4 | **Functional specification** | What exactly does it do? | `04_Specification/` (roles, data, states, flows, screens, rules, integrations), every rule with acceptance criteria | Nothing ambiguous, no contradictions; [Ready to build](../checklists/ready-to-build.md) checklist (design part) | AI Architect writes; Human Lead approves |
 | 5 | **Technical architecture** | With what and how is it built? | `05_Architecture/` (components, technologies, deployment, security) and ADRs | Every technical decision has an approved ADR | AI Architect proposes; Human Lead decides |
 | 6 | **Build plan** | In what order? | `06_Plan.md` with work packages ordered by dependency | Every package has scope, acceptance criteria and tests | AI Architect writes; Human Lead approves |
-| 7 | **Build** | | Code in the repository, with tests, package by package | [Definition of Done](../checklists/definition-of-done.md) for each package | Coding Agent builds; AI Architect reviews; Human Lead approves merges |
+| 7 | **Build** | Is it built as specified? | Code in the repository, with tests, package by package | [Definition of Done](../checklists/definition-of-done.md) for each package | Coding Agent builds; AI Architect reviews; Human Lead approves merges |
 | 8 | **Acceptance** | Does it work as designed? | The functional test from stage 3, now run against the real system | It produces the expected results | Coding Agent or AI Architect runs it; Human Lead approves |
 | 9 | **Release and operation** | Is it ready to be used? | Published version, release notes, monitoring and backups | [Before release](../checklists/before-release.md) checklist | Coding Agent and Human Lead |
 
@@ -43,7 +43,8 @@ Template: [`../templates/11-prototype.md`](../templates/11-prototype.md). The me
 3. It uses **synthetic data only**, with no secrets and no connection to real customer systems.
 4. It lives in a separate repository named `proto-<project>-<topic>`. It is never released as a product.
 5. **Its code does not move into the product.** What was learned does. The repository is archived at the end.
-6. It does not need to follow [`../standards/`](../standards/), except for secrets and synthetic data.
+6. The Coding Agent can write it, or the AI Architect in a code session. It does not go through the factory.
+7. It does not need to follow [`../standards/`](../standards/), except for secrets and synthetic data.
 
 A prototype is not a minimum viable product: it is not delivered or improved. It answers a question and is discarded.
 

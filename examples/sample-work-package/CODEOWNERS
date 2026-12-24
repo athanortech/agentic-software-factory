@@ -13,3 +13,6 @@
 # Test configuration: these files can skip every test without touching one.
 conftest.py          @human-lead
 pytest.ini           @human-lead
+tox.ini              @human-lead
+setup.cfg            @human-lead
+pyproject.toml       @human-lead

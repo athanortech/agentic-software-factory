@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/checklists/definition-of-done.md)
+
 # Checklist: Definition of Done (per work package)
 
 **Before the merge**

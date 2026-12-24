@@ -1,3 +1,5 @@
+[English](../../../standards/02-commits-and-versions.md) | **Español**
+
 # Commits, versiones y registro de cambios
 
 ## Mensajes de commit: Conventional Commits 1.0.0

@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/standards/01-repository-and-branches.md)
+
 # Repository, branches and reviews
 
 **Tool:** Git, with repositories on GitHub. The same rules apply to other hosts with equivalent features.

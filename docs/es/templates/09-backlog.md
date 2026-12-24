@@ -8,4 +8,4 @@
 
 Estados: **Pendiente** -> **En diseño** (se está decidiendo) -> **Listo para construir** (decisión y especificación escritas) -> **En construcción** -> **Hecho** (aceptado).
 
-La columna "Vueltas de revisión" cuenta cuántas veces se devolvió un paquete de trabajo a quien construye. Ver [`../factory/cost-control.md`](../factory/cost-control.md).
+La columna "Vueltas de revisión" cuenta cuántas veces se devolvió un paquete de trabajo a quien construye. Ver [`cost-control.md`](https://github.com/athanortech/agentic-software-factory/blob/main/docs/es/factory/cost-control.md).

@@ -1,3 +1,5 @@
+**English** | [Español](../../docs/es/implementations/claude-code/work-orders.md)
+
 # Reference profile: how to give Claude Code a work order
 
 ## A good work order has

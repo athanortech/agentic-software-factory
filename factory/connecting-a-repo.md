@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/factory/connecting-a-repo.md)
+
 # Connecting a repository to the factory
 
 > Works for any repository and language. No new factory is created. `<repo>` = `owner/name`.
@@ -15,7 +17,7 @@
 
 ## Step 3: labels
 
-Label names are an example; use the names your factory listens to.
+Label names are an example; use the names your factory listens to. `agent-ready` starts the work and `agent-failed` reports a failure. `agent-review` is only used if you have an automatic review; without one, create it anyway or pass your own list to `check-repo.sh` with `--labels`.
 
 ```bash
 gh label create agent-ready -R <repo> --color 0E8A16 --description "Assignment ready for the factory"
@@ -34,7 +36,7 @@ Do not pick up any issue without the agent-ready label.
 ```
 
 ## Step 7: minimum Quality Gate
-Adapt it to the project's language; the requirements do not change.
+Adapt it to the project's language; the requirements do not change. The files to copy and the commands are in [Install the Quality Gate](../guides/quality-gate-setup.md).
 
 1. **Protection:** `CODEOWNERS` makes the Human Lead the owner of the whole repository (`*`) and lists the critical paths by name: `.github/`, `/tests/acceptance/`, the test configuration (`conftest.py`, `pytest.ini`...) and the verification scripts. `main` requires green CI, owner review and at least one approval, which is dismissed when new commits arrive (see [minimum configuration](../standards/01-repository-and-branches.md#minimum-configuration-on-github)).
 2. **Real CI:** tests run with the services the product uses (database included). A skipped test does not count as green.

@@ -1,3 +1,5 @@
+[English](../../../../implementations/claude-code/best-practices.md) | **Español**
+
 # Perfil de referencia: buenas prácticas al trabajar con Claude
 
 1. **Un proyecto de claude.ai por sistema**, con los documentos principales cargados (DECISIONS, especificación).

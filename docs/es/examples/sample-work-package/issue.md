@@ -71,7 +71,7 @@ def test_R012_dates_and_long_numbers_are_unchanged():
 - masking.py (nuevo)
 - tests/unit/ (pruebas unitarias nuevas)
 - tests/acceptance/test_wp_01.py (solo crear, exactamente como se indica arriba)
-- CHANGELOG.md
+- README.md y CHANGELOG.md
 
 ## Fuera del alcance (no tocar)
 - Detección de nombres, direcciones o números de identificación nacional

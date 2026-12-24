@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/factory/issue-template.md)
+
 # Template: issue for the Coding Agent
 
 > Copy into the body of an issue with the factory's trigger label (for example `agent-ready`). The Coding Agent does not see the design conversation or the design folder: **everything it needs must be in the issue or in the repo.**

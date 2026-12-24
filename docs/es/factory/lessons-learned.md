@@ -1,3 +1,5 @@
+[English](../../../factory/lessons-learned.md) | **Español**
+
 # Lecciones aprendidas
 
 > Lecciones de proyectos reales y de ejecuciones reales de agentes de código en nuestra fábrica, anonimizadas. Cada una se convirtió en una regla, una barrera o una pregunta de checklist en algún lugar de este repositorio.
@@ -5,7 +7,7 @@
 | # | Qué pasó | Lección | Dónde vive ahora |
 |---|---|---|---|
 | 1 | Un agente entregó un PR con la CI en verde. Los pasos del pipeline que implementó eran stubs, y sus pruebas inyectaban el resultado esperado en vez de ejercitar el sistema. | Una CI en verde solo prueba lo que la CI realmente ejecuta. Las pruebas de aceptación deben escribirse o aprobarse antes del código por alguien distinto de quien construye, medir el resultado real de punta a punta y estar protegidas para que quien construye no pueda cambiarlas. | Puerta de calidad en [`README.md`](README.md); [`../standards/03-testing.md`](../standards/03-testing.md), reglas 7 a 9 |
-| 2 | El informe del agente dio dos veces por aprobadas pruebas que no cubrían el error que se estaba corrigiendo. | Comprobar que cada prueba nueva falle con el código anterior al cambio. Revisar directamente las partes críticas del código. | [`review-checklist.md`](review-checklist.md), paso 6 |
+| 2 | El informe del agente dio dos veces por aprobadas pruebas que no cubrían el error que se estaba corrigiendo. | Comprobar que cada prueba nueva falle con el código anterior al cambio. Revisar directamente las partes críticas del código. | [`review-checklist.md`](review-checklist.md), preguntas 6 y 7 |
 | 3 | Los encargos largos produjeron más desvíos: el agente resolvió un problema parecido, tocó archivos fuera del alcance o dejó trabajo a medias. | Un encargo es uno o dos días de trabajo, como máximo unas 400 líneas de diff. Divide lo que sea más grande. | [`lead-workflow.md`](lead-workflow.md), paso 1 |
 | 4 | Un modelo que razonaba largo llegó al límite de salida por defecto del entorno del agente y terminó sin responder. | Definir explícitamente el límite de salida de cada modelo, sin depender del valor por defecto. Cuando una ejecución se corta así, reintentar en una sesión nueva en vez de continuar una rota. | [`README.md`](README.md), requisitos |
 | 5 | Algunos proveedores de modelos cortaron respuestas en repositorios de seguridad y gobernanza (claves, firmas, datos personales sintéticos) por "contenido sensible", aunque el agente razonaba bien. | Elegir modelos de programación y revisión que puedan trabajar con el dominio del proyecto, y confirmarlo con un issue piloto pequeño antes de enviar paquetes de trabajo reales. | [`README.md`](README.md), requisitos |
@@ -17,6 +19,7 @@
 | 11 | Escribir el código fue una parte pequeña del costo de la fábrica. La mayor parte fue clasificar y revisar automáticamente, con un modelo mucho más caro. | Medir el costo por parte, no solo por PR. Un modelo caro en la revisión tiene que justificarse encontrando lo que otros no ven. | [`metrics.md`](metrics.md); [`README.md`](README.md), requisitos |
 | 12 | Cada ejecución cargaba conectores de herramientas que nunca usaba. Quitarlos redujo el contexto inicial cerca de un 70 %. | Dar a cada perfil de agente solo las herramientas que necesita. | [`README.md`](README.md), requisitos |
 | 13 | Antes de escribir código, un caso simulado de punta a punta con un cliente ficticio encontró más de 30 brechas en un diseño que parecía completo. | Simular un caso real antes de especificar. Es mucho más barato que rehacer código. | Etapa 3 en [`../method/stages.md`](../method/stages.md) |
+| 14 | Un PR pasó todas sus pruebas porque simulaban un servidor externo, y la simulación aceptaba un formato que el servidor real rechazaba. | Simular está bien, pero hay que comprobar al menos una vez contra el servicio real antes de aceptar. | [`../standards/03-testing.md`](../standards/03-testing.md), regla 16 |
 
 ## Cómo registrar una lección nueva
 

@@ -1,3 +1,5 @@
+[English](../../../../implementations/claude-code/roles-and-workflow.md) | **Español**
+
 # Perfil de referencia: trabajar con Claude, roles y flujo
 
 > Perfil específico de herramienta. Los roles genéricos se asignan así: el Líder humano es la persona dueña del proyecto; Claude en claude.ai actúa como Arquitecto IA en las etapas 1 a 6; Claude Code actúa como constructor (Agente de código) en las etapas 7 a 9. Cuando se usa la fábrica, Claude Code pasa al rol de Arquitecto IA / Revisor y OpenHands escribe el código (ver [`../claude-openhands-github/`](../claude-openhands-github/README.md)).

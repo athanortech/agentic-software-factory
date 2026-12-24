@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/standards/02-commits-and-versions.md)
+
 # Commits, versions and changelog
 
 ## Commit messages: Conventional Commits 1.0.0

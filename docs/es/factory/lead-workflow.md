@@ -1,3 +1,5 @@
+[English](../../../factory/lead-workflow.md) | **Español**
+
 # Flujo del líder: el ciclo de vida de un paquete de trabajo
 
 > Todo pasa por GitHub con la CLI `gh`. `<repo>` = `owner/name`.
@@ -8,7 +10,7 @@
 
 ## 1. Preparar el encargo (Arquitecto IA / Revisor)
 1. Divide los WP grandes: **un encargo es uno o dos días de trabajo**, como máximo unas 400 líneas de diff. Los agentes se desvían más mientras más largo es el encargo.
-2. Copia el WP desde `06_Plan.md` a `docs/plan/WP-<n>.md` en el repo, completo según la [plantilla de paquete de trabajo](../templates/06-work-package.md).
+2. Copia el WP desde `06_Plan.md` a `docs/plan/WP-<n>.md` en el repo, completo según la [plantilla de paquete de trabajo](../templates/06-work-package.md). Entra a `main` por un PR abierto por la cuenta del agente o por la cuenta propia del revisor, nunca por la del Líder humano, que lo aprueba. Fusiónalo antes de abrir el issue. Lo mismo vale para `AGENTS.md`, `DECISIONS.md` y la especificación.
 3. **Primero las pruebas de aceptación**, de una de dos formas:
    - **a) Las escribe el revisor** cuando son cortas, y van **dentro del issue**, para que el Agente de código las cree exactamente como se entregan en `tests/acceptance/test_wp_<n>.py`. El revisor comprueba antes que hoy fallan. No se suben solas a `main`: eso dejaría la CI en rojo para todos.
    - **b) Las escribe el Agente de código en un issue aparte** ("solo pruebas, sin código"). El revisor lee ese PR completo (es corto) y el Líder humano lo aprueba antes de pedir el código. **Ese PR se aprueba, pero no se fusiona**: sus pruebas fallan mientras no exista el código, así que la CI queda en rojo, como corresponde. Copia las pruebas aprobadas en el issue del código, como en la opción a, y cierra el PR de pruebas.

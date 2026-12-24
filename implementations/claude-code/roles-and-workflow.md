@@ -1,3 +1,5 @@
+**English** | [Español](../../docs/es/implementations/claude-code/roles-and-workflow.md)
+
 # Reference profile: working with Claude, roles and workflow
 
 > Tool-specific profile. The generic roles map as follows: the Human Lead is the person who owns the project; Claude in claude.ai acts as AI Architect for stages 1 to 6; Claude Code acts as builder (Coding Agent) for stages 7 to 9. When the factory is used, Claude Code moves to the AI Architect / Reviewer role and OpenHands writes the code (see [`../claude-openhands-github/`](../claude-openhands-github/)).

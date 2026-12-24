@@ -27,7 +27,9 @@ flowchart LR
 |---|---|---|
 | **Revisar un repositorio que ya tienes** | `bash scripts/check-repo.sh --repo owner/name` muestra qué piezas de la puerta de calidad faltan. No cambia nada | La CLI de GitHub |
 | **Verlo en un caso pequeño** | Abre el [paquete de trabajo de ejemplo](docs/es/examples/sample-work-package/README.md): una especificación, su prueba de aceptación protegida y el issue que recibe el agente | Nada |
-| **Usarlo en un proyecto** | Sigue los [pasos del primer proyecto](#pasos-del-primer-proyecto) de más abajo | Un modelo de IA que ya uses |
+| **Construir tu primer proyecto** | Sigue [la guía paso a paso](docs/es/guides/first-project.md): de una idea a un cambio aprobado y fusionado, con cada comando y cada texto listos para pegar | Un asistente de IA, un agente de código y dos cuentas de GitHub |
+
+¿No sabes por dónde empezar? [Encuentra tu punto de partida](docs/es/guides/README.md): para quien empieza, para quien programa, para equipos con un producto en uso y para quien opera varios agentes.
 
 ## Qué problema resuelve
 
@@ -52,15 +54,16 @@ Por eso todas las reglas parten de un supuesto: **el informe de un agente no es 
 
 ## Qué te llevas
 
+- **Guías paso a paso** para todos los niveles, con [textos para pegar en tu asistente de IA](docs/es/guides/design-prompts.md) en cada etapa de diseño, [preguntas frecuentes](docs/es/guides/faq.md) y [solución de problemas](docs/es/guides/troubleshooting.md).
 - **Un método de 9 etapas**, de la visión al lanzamiento, cada una con un entregable y una puerta de aprobación. Sigue referencias públicas: NIST SSDF, OWASP, C4 y ADR.
-- **Una guía para operar una fábrica de agentes:** conectar un repositorio, escribir issues que mantengan a los agentes en su tarea, revisar sin gastar créditos de más y 13 lecciones de proyectos reales.
+- **Una guía para operar una fábrica de agentes:** conectar un repositorio, escribir issues que mantengan a los agentes en su tarea, revisar sin gastar créditos de más y 14 lecciones de proyectos reales.
 - **Dos configuraciones de referencia:** [Claude Code con OpenHands y GitHub](docs/es/implementations/claude-openhands-github/README.md), y [solo Claude](docs/es/implementations/claude-code/roles-and-workflow.md).
-- **Plantillas, estándares y checklists** listos para copiar.
+- **Plantillas, estándares y checklists** listos para copiar, y una [puerta de calidad para Python](docs/es/guides/quality-gate-setup.md): la CI, los dueños y la protección de `main`.
 - **Un ejemplo ejecutable y un script de solo lectura** que revisa un repositorio. El script no demuestra que la CI pruebe de verdad el producto.
 
 ## Qué no incluye
 
-- **La automatización que conecta GitHub con tu agente de código.** Describimos qué debe hacer, no su código. Ver [qué tienes que construir](docs/es/implementations/claude-openhands-github/README.md#qué-tienes-que-construir).
+- **La automatización que conecta GitHub con tu agente de código.** Describimos [cómo debe comportarse y cómo demostrarlo](docs/es/factory/automation-design.md), no su código.
 - **Modelos, cuentas ni créditos.** Los pones tú.
 
 Puedes usar el método, las plantillas y la puerta de calidad sin nada de esto, y lanzar tu agente de código a mano.
@@ -91,6 +94,8 @@ El núcleo de este repositorio usa tres roles genéricos. Cada uno puede ser una
 
 ## Pasos del primer proyecto
 
+Este es el resumen. La [guía paso a paso](docs/es/guides/first-project.md) trae los comandos, los textos y una comprobación al final de cada paso.
+
 1. Lee [`docs/es/method/stages.md`](docs/es/method/stages.md).
 2. Crea una carpeta de diseño para tu proyecto siguiendo [`docs/es/method/project-layout.md`](docs/es/method/project-layout.md) y empieza `DECISIONS.md` desde [`docs/es/templates/02-decisions.md`](docs/es/templates/02-decisions.md).
 3. Recorre las etapas 1 a 6 con tu Arquitecto IA, usando las plantillas. No empieces a construir hasta completar [`docs/es/checklists/ready-to-build.md`](docs/es/checklists/ready-to-build.md); solo el piloto y el paquete que instala la puerta de calidad van antes de sus dos últimos puntos.
@@ -109,13 +114,15 @@ Puedes adoptar solo el método, solo la puerta de calidad o ambos.
 
 | Ruta | Contenido |
 |---|---|
+| [`docs/es/guides/`](docs/es/guides/README.md) | Empieza aquí: primer proyecto, textos para diseñar, instalación de la puerta de calidad, repositorios existentes, preguntas y problemas |
 | [`docs/es/method/`](docs/es/method/stages.md) | Las 9 etapas y sus puertas; cómo ordenar la carpeta de diseño y el repositorio de código de un proyecto |
 | [`docs/es/templates/`](docs/es/templates/01-vision.md) | Documentos para copiar: visión, decisiones, requisitos, especificación, ADR, paquete de trabajo, instrucciones para agentes, prueba funcional, backlog, README y changelog, prototipo |
 | [`docs/es/standards/`](docs/es/standards/00-index.md) | Repositorio y ramas, commits y versiones, pruebas, seguridad, ambientes y despliegue, documentación, controles automáticos |
 | [`docs/es/checklists/`](docs/es/checklists/before-starting.md) | Antes de empezar, listo para construir, definición de terminado, antes de lanzar |
 | [`docs/es/factory/`](docs/es/factory/README.md) | El patrón genérico de fábrica: flujo del líder, plantilla de issue, checklist de revisión, control de costos, métricas, conexión de un repositorio, lecciones aprendidas |
 | [`docs/es/implementations/`](docs/es/implementations/claude-code/roles-and-workflow.md) | Perfiles de referencia para herramientas concretas |
-| [`docs/es/examples/sample-work-package/`](docs/es/examples/sample-work-package/README.md) | Un paquete de trabajo de ejemplo completo: especificación, prueba de aceptación protegida, CODEOWNERS e issue |
+| [`docs/es/examples/sample-work-package/`](docs/es/examples/sample-work-package/README.md) | Un paquete de trabajo pequeño y ejecutable: especificación, prueba de aceptación protegida, CODEOWNERS e issue |
+| [`examples/quality-gate/`](examples/quality-gate/) | CI para Python y protección de rama, listas para copiar |
 | [`scripts/check-repo.sh`](scripts/check-repo.sh) | Revisión de solo lectura que comprueba si un repositorio de GitHub tiene instaladas las piezas de la puerta de calidad |
 | [`docs/es/METHOD.md`](docs/es/METHOD.md) | El método en una página, para cargar en tu herramienta de IA |
 | [`docs/es/GLOSSARY.md`](docs/es/GLOSSARY.md) | Términos usados en el método, en palabras simples |
@@ -124,7 +131,7 @@ La versión en inglés de cada documento está en la raíz del repositorio, con 
 
 ## Contribuir
 
-Queremos que esto mejore con personas que operan agentes de código en otras configuraciones: otros agentes, GitLab, otros sistemas de CI, otros lenguajes. [`docs/es/CONTRIBUTING.md`](docs/es/CONTRIBUTING.md) explica cómo hacerlo, y los issues abiertos enumeran puntos concretos para empezar. Las nuevas implementaciones de referencia, las plantillas de CI y las lecciones de ejecuciones reales de agentes son especialmente bienvenidas.
+Queremos que esto mejore con personas que operan agentes de código en otras configuraciones: otros agentes, GitLab, otros sistemas de CI, otros lenguajes. [`docs/es/CONTRIBUTING.md`](docs/es/CONTRIBUTING.md) explica cómo hacerlo, con una lista de lo que buscamos. Las nuevas implementaciones de referencia, las plantillas de CI y las lecciones de ejecuciones reales de agentes son especialmente bienvenidas.
 
 ## Licencia
 

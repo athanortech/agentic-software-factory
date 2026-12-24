@@ -1,3 +1,5 @@
+[English](../../../standards/06-documentation.md) | **Español**
+
 # Documentación técnica
 
 - **Diagramas de arquitectura con el modelo C4**, en cuatro niveles de zoom: contexto (el sistema y quién lo usa), contenedores (aplicaciones, bases de datos, servicios), componentes (partes dentro de cada contenedor) y código (solo si hace falta).

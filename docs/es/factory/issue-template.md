@@ -1,3 +1,5 @@
+[English](../../../factory/issue-template.md) | **Español**
+
 # Plantilla: issue para el Agente de código
 
 > Se copia en el cuerpo de un issue con la etiqueta que usa la fábrica para tomar encargos (por ejemplo `agent-ready`). El Agente de código no ve la conversación de diseño ni la carpeta de diseño: **todo lo que necesita debe estar en el issue o en el repo.**

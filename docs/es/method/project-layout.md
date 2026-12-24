@@ -1,3 +1,5 @@
+[English](../../../method/project-layout.md) | **Español**
+
 # Cómo se organiza un proyecto
 
 Cada proyecto vive en **dos lugares**.
@@ -11,7 +13,7 @@ Guarda los documentos de diseño. Puede estar junto a tus otros documentos de pr
 ├── README.md               qué es el proyecto y dónde está cada cosa
 ├── DECISIONS.md            lo decidido, con fechas, y las reglas de trabajo
 ├── 01_Vision.md
-├── 03_Requirements.md
+├── 02_Requirements.md
 ├── 04_Specification/       roles, datos, estados, flujos, pantallas, reglas, integraciones
 ├── 05_Architecture/        componentes, tecnologías, despliegue y ADR/
 ├── 06_Plan.md              paquetes de trabajo y su orden
@@ -45,7 +47,7 @@ Guarda los documentos de diseño. Puede estar junto a tus otros documentos de pr
 
 ## Reglas de orden
 
-- Los números de carpeta (`01_`, `03_`...) se reservan para las etapas del método. Las demás carpetas no llevan número.
+- Los números de carpeta (`01_`, `02_`...) son los números de las etapas del método. La etapa 3 no tiene documento numerado: sus casos van en `Functional_Tests/`. Las demás carpetas no llevan número.
 - Los nombres de carpetas y archivos no llevan espacios (usa `_`), para poder citarlos en los archivos de instrucciones de agentes y en scripts.
 - Lo pendiente va en `Backlog.md`, no en secciones "Futuro" o "Pendiente" repartidas por los documentos.
 - Los documentos de diseño aprobados que los agentes necesitan durante la construcción se copian a `docs/` en el repositorio. El Agente de código normalmente no puede ver la carpeta de diseño, así que todo lo que necesita debe estar en el repositorio o en el issue.

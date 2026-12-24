@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/standards/04-security.md)
+
 # Secure development
 
 > Software built with agents needs the same security discipline as software written by people, and a bit more review, because agents can introduce insecure patterns quickly and at scale.

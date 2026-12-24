@@ -1,3 +1,5 @@
+**English** | [Español](../../docs/es/implementations/claude-openhands-github/README.md)
+
 # Reference profile: Claude Code as reviewer, OpenHands as Coding Agent, GitHub as coordination layer
 
 > One concrete way to run the generic factory described in [`../../factory/`](../../factory/). Other agents and platforms can fill the same roles.
@@ -8,7 +10,7 @@ This profile applies the factory's core idea: **one model designs, organizes and
 
 - **Claude thinks.** As the AI Architect / Reviewer, Claude Code designs, writes the specifications, splits the work into scoped packages, writes or reviews the acceptance tests, and reviews each pull request.
 - **OpenHands executes.** One or more economical models, running through [OpenHands](https://github.com/OpenHands/OpenHands), pick up the work packages from GitHub issues, write the code, run the tests and open pull requests. You can start with a single model; a common split is one model for the code and another for the automatic review.
-- **Credits are saved.** Writing code takes a large share of a frontier model's credits. Moving it to economical models keeps Claude's credits for design, specification and review, where its judgment matters most, and lets the lead run several projects in parallel.
+- **Credits go where judgment matters.** Writing code takes a large share of a frontier model's credits. Moving it to economical models keeps Claude's credits for design, specification and review, where its judgment matters most, and lets the lead run several projects in parallel.
 - **Control stays high.** The Quality Gate (protected acceptance tests, real end-to-end CI and human merge approval) makes it much harder for work that does not meet the specification to reach `main`, whichever model wrote it.
 
 ## What you need to build
@@ -28,6 +30,8 @@ This repository documents the profile; **it does not ship the automation that co
 | Optional: run an automatic review on PRs labeled `openhands-review` | A first pass before the AI Architect / Reviewer |
 
 OpenHands has its own GitHub integrations, which may cover part of this list. Check its current documentation before writing your own. If you do not want to build the automation yet, start with the method and the Quality Gate, and launch the agent by hand for each issue.
+
+How it should behave, step by step, and how to prove it before trusting it: [`automation-design.md`](../../factory/automation-design.md).
 
 ## Role mapping
 

@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/factory/lead-workflow.md)
+
 # Lead workflow: the life cycle of a work package
 
 > Everything goes through GitHub with the `gh` CLI. `<repo>` = `owner/name`.
@@ -8,7 +10,7 @@
 
 ## 1. Prepare the assignment (AI Architect / Reviewer)
 1. Split large WPs: **one assignment is one or two days of work**, at most around 400 lines of diff. Agents drift more as the assignment gets longer.
-2. Copy the WP from `06_Plan.md` to `docs/plan/WP-<n>.md` in the repo, complete according to the [work package template](../templates/06-work-package.md).
+2. Copy the WP from `06_Plan.md` to `docs/plan/WP-<n>.md` in the repo, complete according to the [work package template](../templates/06-work-package.md). It reaches `main` through a PR opened by the agent's account or the reviewer's own account, never the Human Lead's, who approves it. Merge it before opening the issue. The same applies to `AGENTS.md`, `DECISIONS.md` and the specification.
 3. **Acceptance tests first**, in one of two ways:
    - **a) The reviewer writes them** when they are short, and they go **inside the issue**, so the Coding Agent creates them exactly as given in `tests/acceptance/test_wp_<n>.py`. The reviewer checks beforehand that they fail today. They are not pushed to `main` on their own: that would leave CI red for everyone.
    - **b) The Coding Agent writes them in a separate issue** ("tests only, no code"). The reviewer reads that whole PR (it is short) and the Human Lead approves it before the code is requested. **That PR is approved but not merged**: its tests fail until the code exists, so CI is red as expected. Copy the approved tests into the code issue, as in option a, and close the tests PR.

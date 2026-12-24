@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/factory/review-checklist.md)
+
 # Reviewer checklist
 
 > Goal: decide "changes requested" or "ready to approve" while reading as little as possible. Follow it in order and stop at the first "no".
@@ -6,7 +8,7 @@
 
 | # | Question | How to check | If "no" |
 |---|---|---|---|
-| 1 | Is CI green, including the end-to-end tests? | `gh pr checks`; a skipped or cancelled job is not green | Return without reading more |
+| 1 | Is CI green, including the end-to-end tests? | `gh pr checks`; a skipped or cancelled job is not green. Exception: in a "tests only" PR, the new tests must fail, and only them | Return without reading more |
 | 2 | Is the acceptance test the one from the assignment, unchanged? | Compare it with the issue; no other file in `tests/acceptance/` changed (unless the issue is about changing that test), and no test configuration file (`conftest.py`, `pytest.ini`...) was added or changed unless the issue asks for it | Reject |
 | 3 | Did it touch only what was allowed? | File list against "Files you may touch" | Ask it to remove the rest |
 | 4 | Are there no skipped or disabled tests? | Search the diff for new `skip`, `xfail`, `pytest.mark`, `.skip(`, `xit(` | Return |

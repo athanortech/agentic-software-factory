@@ -1,3 +1,5 @@
+[English](../../../standards/07-automated-controls.md) | **Español**
+
 # Controles automáticos
 
 Lo que no bloquea el merge es solo una recomendación. Estos controles corren en cada PR.
@@ -12,6 +14,8 @@ Lo que no bloquea el merge es solo una recomendación. Estos controles corren en
 | **Estilo** (Style) | Errores comunes, tipos y formato | Sí | La del lenguaje (ruff, tsc, eslint) | |
 | **Título del PR** (PR title) | Que siga Conventional Commits | Sí | Una expresión regular | [`02-commits-and-versions.md`](02-commits-and-versions.md) |
 | **Tamaño del PR** (PR size) | Más de 400 líneas cambiadas, sin contar archivos generados | No, avisa | Un conteo del diff | [`01-repository-and-branches.md`](01-repository-and-branches.md), 5 |
+
+Hay una versión lista para copiar, para Python, en [`../../../examples/quality-gate/ci-python.yml`](../../../examples/quality-gate/ci-python.yml). Cubre los siete que bloquean.
 
 ## Reglas
 1. **El nombre del trabajo empieza con el nombre del control** (`Secrets (gitleaks)`), para poder comprobar que está. [`scripts/check-repo.sh`](../../../scripts/check-repo.sh) busca los nombres en inglés; usa `--controls` si los tuyos son otros.

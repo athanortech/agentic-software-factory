@@ -1,6 +1,6 @@
 # Prototype: <name>
 
-> Template. Stage 3b, optional. Rules in [`../method/stages.md`](../method/stages.md).
+> Template. Stage 3b, optional. Rules in [`stages.md`](https://github.com/athanortech/agentic-software-factory/blob/main/method/stages.md).
 
 - **Question:** <only one>
 - **Which answer would change the design:** <...>

@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/factory/cost-control.md)
+
 # Cost control: rules for the AI Architect / Reviewer
 
 1. **Do not write the WP code.** Only short acceptance tests, the assignment and review comments.

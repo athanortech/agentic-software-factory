@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/checklists/ready-to-build.md)
+
 # Checklist: Ready to build (before handing work to a Coding Agent)
 
 **Design**

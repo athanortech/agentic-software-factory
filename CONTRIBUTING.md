@@ -8,7 +8,7 @@ Thanks for helping improve the AT-ASF (Athanor Tech Agentic Software Factory). T
 
 - **Reference implementations for other tools.** Profiles showing how roles map to Cursor, Codex, Aider, Copilot coding agent, Gemini CLI or others, following the structure of `implementations/`.
 - **Guides for other platforms.** GitLab merge requests, CODEOWNERS and protected branches; Bitbucket; self-hosted forges.
-- **CI templates for the Quality Gate.** GitHub Actions workflows per language (Python, Node.js, Go, Java) that run real end-to-end tests with the services the product uses.
+- **CI templates for the Quality Gate.** GitHub Actions workflows for more languages (Node.js, Go, Java), with the same controls as `examples/quality-gate/ci-python.yml` and real end-to-end tests.
 - **Language-specific examples.** Sample work packages with protected acceptance tests in languages other than Python.
 - **Factory metrics.** Simple ways to track first-pass acceptance rate, review rounds per work package and cost per merged PR.
 - **Method improvements backed by experience.** If a rule did not work for you, or a failure mode is missing from `factory/lessons-learned.md`, tell us what happened and what barrier fixed it.
@@ -25,7 +25,7 @@ Thanks for helping improve the AT-ASF (Athanor Tech Agentic Software Factory). T
 
 1. Open an issue describing the change, or pick one labeled `good first issue` or `help wanted`. Wait for a quick agreement on scope before writing a large change.
 2. Fork the repository and create a branch from `main`: `docs/gitlab-guide`, `feat/go-sample`.
-3. Make the change. Check that relative links between files still work.
+3. Make the change. If it adds or changes a command in a guide, run it first. Check that relative links between files still work.
 4. If you change `scripts/check-repo.sh`, run `bash -n scripts/check-repo.sh` and, if available, `shellcheck scripts/check-repo.sh`.
 5. Open a pull request that says what changed, why, and which issue it closes.
 

@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/method/project-layout.md)
+
 # How a project is organized
 
 Each project lives in **two places**.
@@ -11,7 +13,7 @@ Holds the design documents. It can live next to your other project documents, ou
 ├── README.md               what the project is and where everything is
 ├── DECISIONS.md            what has been decided, with dates, and the working rules
 ├── 01_Vision.md
-├── 03_Requirements.md
+├── 02_Requirements.md
 ├── 04_Specification/       roles, data, states, flows, screens, rules, integrations
 ├── 05_Architecture/        components, technologies, deployment and ADR/
 ├── 06_Plan.md              work packages and their order
@@ -45,7 +47,7 @@ Holds the design documents. It can live next to your other project documents, ou
 
 ## Organization rules
 
-- Folder numbers (`01_`, `03_`...) are reserved for the stages of the method. Other folders have no number.
+- Folder numbers (`01_`, `02_`...) are the stage numbers of the method. Stage 3 has no numbered document: its cases go in `Functional_Tests/`. Other folders have no number.
 - Folder and file names have no spaces (use `_`), so they can be cited in agent instruction files and scripts.
 - Pending work goes in `Backlog.md`, not in "Future" or "Pending" sections spread across documents.
 - Approved design documents that agents need during construction are copied into `docs/` in the repository. The Coding Agent usually cannot see the design folder, so everything it needs must be in the repository or in the issue.

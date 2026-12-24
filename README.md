@@ -27,7 +27,9 @@ flowchart LR
 |---|---|---|
 | **Check a repository you already have** | `bash scripts/check-repo.sh --repo owner/name` shows which pieces of the Quality Gate are missing. It changes nothing | The GitHub CLI |
 | **See it on a small case** | Open the [sample work package](examples/sample-work-package/): a spec, its protected acceptance test and the issue the agent receives | Nothing |
-| **Use it in a project** | Follow the [first project steps](#first-project-steps) below | An AI model you already use |
+| **Build your first project** | Follow [the step-by-step guide](guides/first-project.md): from an idea to a change approved and merged, with every command and text ready to paste | An AI assistant, a coding agent and two GitHub accounts |
+
+Not sure where to begin? [Find your starting point](guides/README.md): for beginners, developers, teams with a product in use, and those who run several agents.
 
 ## The problem it solves
 
@@ -52,15 +54,16 @@ That is why every rule here starts from one assumption: **an agent's report is n
 
 ## What you get
 
+- **Step-by-step guides** for every level, with [texts to paste into your AI assistant](guides/design-prompts.md) at each design stage, [common questions](guides/faq.md) and [troubleshooting](guides/troubleshooting.md).
 - **A 9-stage method**, from vision to release, each stage with a deliverable and an approval gate. It follows public references: NIST SSDF, OWASP, C4 and ADR.
-- **A guide to run an agent factory:** connect a repository, write issues that keep agents on track, review without wasting credits, and 13 lessons from real projects.
+- **A guide to run an agent factory:** connect a repository, write issues that keep agents on track, review without wasting credits, and 14 lessons from real projects.
 - **Two reference setups:** [Claude Code with OpenHands and GitHub](implementations/claude-openhands-github/README.md), and [Claude alone](implementations/claude-code/roles-and-workflow.md).
-- **Templates, standards and checklists** ready to copy.
+- **Templates, standards and checklists** ready to copy, and a [Quality Gate for Python](guides/quality-gate-setup.md): the CI, the owners and the protection of `main`.
 - **A runnable example and a read-only script** that checks a repository. The script does not prove that CI really tests the product.
 
 ## What is not included
 
-- **The automation that connects GitHub with your coding agent.** We describe what it must do, not its code. See [what you need to build](implementations/claude-openhands-github/README.md#what-you-need-to-build).
+- **The automation that connects GitHub with your coding agent.** We describe [how it should behave and how to prove it](factory/automation-design.md), not its code.
 - **Models, accounts or credits.** You bring your own.
 
 You can use the method, the templates and the Quality Gate without any of this, and launch your coding agent by hand.
@@ -91,6 +94,8 @@ The core of this repository uses three generic roles. Each one can be a person o
 
 ## First project steps
 
+This is the summary. The [step-by-step guide](guides/first-project.md) has the commands, the texts and a check at the end of each step.
+
 1. Read [`method/stages.md`](method/stages.md).
 2. Create a design folder for your project following [`method/project-layout.md`](method/project-layout.md), and start `DECISIONS.md` from [`templates/02-decisions.md`](templates/02-decisions.md).
 3. Work through stages 1 to 6 with your AI Architect, using the templates. Do not start building until [`checklists/ready-to-build.md`](checklists/ready-to-build.md) is complete; only the pilot and the package that installs the Quality Gate go before its last two items.
@@ -109,20 +114,22 @@ You can adopt only the method, only the Quality Gate, or both.
 
 | Path                                                             | Contents                                                                                                                                                  |
 |------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`guides/`](guides/) | Start here: first project, design prompts, Quality Gate setup, existing repositories, questions and troubleshooting |
 | [`method/`](method/)                                             | The 9 stages and their gates; how to lay out a project's design folder and code repository                                                                |
 | [`templates/`](templates/)                                       | Copyable documents: vision, decisions, requirements, specification, ADR, work package, agent instructions, functional test, backlog, README and changelog, prototype |
 | [`standards/`](standards/)                                       | Repository and branches, commits and versions, testing, security, environments and deployment, documentation, automated controls                                              |
 | [`checklists/`](checklists/)                                     | Before starting, ready to build, definition of done, before release                                                                                       |
 | [`factory/`](factory/)                                           | The generic factory pattern: lead workflow, issue template, review checklist, cost control, metrics, onboarding a repo, lessons learned                            |
 | [`implementations/`](implementations/)                           | Reference profiles for specific tools                                                                                                                     |
-| [`examples/sample-work-package/`](examples/sample-work-package/) | A complete toy work package: spec, protected acceptance test, CODEOWNERS and issue                                                                        |
+| [`examples/sample-work-package/`](examples/sample-work-package/) | A small, runnable work package: spec, protected acceptance test, CODEOWNERS and issue                                                                        |
+| [`examples/quality-gate/`](examples/quality-gate/) | CI for Python and branch protection, ready to copy |
 | [`scripts/check-repo.sh`](scripts/check-repo.sh)                 | Read-only check that a GitHub repository has the Quality Gate pieces in place                                                                             |
 | [`METHOD.md`](METHOD.md) | The method in one page, to load into your AI tool |
 | [`GLOSSARY.md`](GLOSSARY.md)                                     | Terms used across the method, in plain words                                                                                                              |
 
 ## Contributing
 
-We want this to get better with people who run coding agents in other setups: other agents, GitLab, other CI systems, other languages. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, and the open issues list concrete places to start. New reference implementations, CI templates and lessons from real agent runs are especially welcome.
+We want this to get better with people who run coding agents in other setups: other agents, GitLab, other CI systems, other languages. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, with a list of what we are looking for. New reference implementations, CI templates and lessons from real agent runs are especially welcome.
 
 ## License
 

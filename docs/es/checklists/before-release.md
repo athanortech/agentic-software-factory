@@ -1,3 +1,5 @@
+[English](../../../checklists/before-release.md) | **Español**
+
 # Checklist: Antes de lanzar a producción
 
 **Funcional**
@@ -11,7 +13,7 @@
 - [ ] Secretos en el gestor de secretos; ninguno en el repositorio.
 - [ ] Cifrado en tránsito y en reposo activado.
 - [ ] Prueba de penetración externa (para productos que se venden a clientes).
-- [ ] Cuentas de agentes y bots revisadas: mínimo privilegio, sin credenciales vencidas a punto de detener despliegues.
+- [ ] Cuentas de agentes y bots revisadas: mínimo privilegio, ninguna credencial vencida ni por vencer.
 
 **Operación**
 - [ ] Respaldos automáticos configurados y una restauración probada.

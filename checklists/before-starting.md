@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/checklists/before-starting.md)
+
 # Checklist: Before starting a project
 
 - [ ] I read the [README](../README.md) and [`method/stages.md`](../method/stages.md).

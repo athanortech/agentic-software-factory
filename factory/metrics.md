@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/factory/metrics.md)
+
 # Factory metrics
 
 Three numbers, one row per month and project. If a model changes mid-month, open another row.

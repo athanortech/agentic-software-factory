@@ -1,3 +1,5 @@
+[English](../../../checklists/definition-of-done.md) | **Español**
+
 # Checklist: Definición de terminado (por paquete de trabajo)
 
 **Antes del merge**

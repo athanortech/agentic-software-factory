@@ -1,3 +1,5 @@
+[English](../../../standards/04-security.md) | **Español**
+
 # Desarrollo seguro
 
 > El software construido con agentes necesita la misma disciplina de seguridad que el software escrito por personas, y algo más de revisión, porque los agentes pueden introducir patrones inseguros rápido y a escala.

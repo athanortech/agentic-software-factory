@@ -1,3 +1,5 @@
+**English** | [Español](../docs/es/standards/06-documentation.md)
+
 # Technical documentation
 
 - **Architecture diagrams with the C4 model**, at four zoom levels: context (the system and who uses it), containers (applications, databases, services), components (parts inside each container) and code (only if needed).

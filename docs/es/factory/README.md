@@ -66,6 +66,7 @@ Lo que diga el informe del Agente de código no cuenta como evidencia. Lo que cu
 | [`issue-template.md`](issue-template.md) | El texto del issue que recibe el Agente de código |
 | [`review-checklist.md`](review-checklist.md) | El checklist corto para revisar un PR sin leerlo entero |
 | [`cost-control.md`](cost-control.md) | Reglas para mantener bajo el gasto del revisor |
+| [`automation-design.md`](automation-design.md) | Cómo debe comportarse la automatización, y diez casos para demostrarlo |
 | [`metrics.md`](metrics.md) | Tres números al mes: aceptados a la primera, cortes y costo por PR |
 | [`connecting-a-repo.md`](connecting-a-repo.md) | Cómo conectar un repositorio, paso a paso |
 | [`lessons-learned.md`](lessons-learned.md) | Lecciones de ejecuciones reales de agentes, anonimizadas |

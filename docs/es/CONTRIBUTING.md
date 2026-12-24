@@ -8,7 +8,7 @@ Gracias por ayudar a mejorar AT-ASF (Athanor Tech Agentic Software Factory). Est
 
 - **Implementaciones de referencia para otras herramientas.** Perfiles que muestren cómo se asignan los roles a Cursor, Codex, Aider, el agente de código de Copilot, Gemini CLI u otros, siguiendo la estructura de `implementations/`.
 - **Guías para otras plataformas.** Merge requests, CODEOWNERS y ramas protegidas en GitLab; Bitbucket; forjas autoalojadas.
-- **Plantillas de CI para la puerta de calidad.** Workflows de GitHub Actions por lenguaje (Python, Node.js, Go, Java) que ejecuten pruebas reales de punta a punta con los servicios que usa el producto.
+- **Plantillas de CI para la puerta de calidad.** Workflows de GitHub Actions para más lenguajes (Node.js, Go, Java), con los mismos controles que `examples/quality-gate/ci-python.yml` y pruebas reales de punta a punta.
 - **Ejemplos en otros lenguajes.** Paquetes de trabajo de ejemplo con pruebas de aceptación protegidas en lenguajes distintos de Python.
 - **Métricas de la fábrica.** Formas simples de seguir la tasa de aceptación al primer intento, las vueltas de revisión por paquete de trabajo y el costo por PR fusionado.
 - **Mejoras del método basadas en experiencia.** Si una regla no te funcionó, o falta un modo de falla en `factory/lessons-learned.md`, cuéntanos qué pasó y qué barrera lo resolvió.
@@ -25,7 +25,7 @@ Gracias por ayudar a mejorar AT-ASF (Athanor Tech Agentic Software Factory). Est
 
 1. Abre un issue describiendo el cambio, o elige uno con la etiqueta `good first issue` o `help wanted`. Espera un acuerdo rápido sobre el alcance antes de escribir un cambio grande.
 2. Haz un fork del repositorio y crea una rama desde `main`: `docs/gitlab-guide`, `feat/go-sample`.
-3. Haz el cambio. Comprueba que los enlaces relativos entre archivos sigan funcionando.
+3. Haz el cambio. Si agrega o cambia un comando de una guía, ejecútalo antes. Comprueba que los enlaces relativos entre archivos sigan funcionando.
 4. Si cambias `scripts/check-repo.sh`, ejecuta `bash -n scripts/check-repo.sh` y, si está disponible, `shellcheck scripts/check-repo.sh`.
 5. Abre un pull request que diga qué cambió, por qué y qué issue cierra.
 

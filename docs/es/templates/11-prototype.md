@@ -1,6 +1,6 @@
 # Prototipo: <nombre>
 
-> Plantilla. Etapa 3b, opcional. Reglas en [`../method/stages.md`](../method/stages.md).
+> Plantilla. Etapa 3b, opcional. Reglas en [`stages.md`](https://github.com/athanortech/agentic-software-factory/blob/main/docs/es/method/stages.md).
 
 - **Pregunta:** <una sola>
 - **Qué respuesta cambiaría el diseño:** <...>

@@ -66,6 +66,7 @@ What the Coding Agent's report says does not count as evidence. What counts:
 | [`issue-template.md`](issue-template.md) | The issue text the Coding Agent receives |
 | [`review-checklist.md`](review-checklist.md) | The short checklist to review a PR without reading all of it |
 | [`cost-control.md`](cost-control.md) | Rules to keep the reviewer's spend low |
+| [`automation-design.md`](automation-design.md) | How the automation should behave, and ten cases to prove it |
 | [`metrics.md`](metrics.md) | Three monthly numbers: accepted the first time, cut runs and cost per PR |
 | [`connecting-a-repo.md`](connecting-a-repo.md) | How to connect a repository, step by step |
 | [`lessons-learned.md`](lessons-learned.md) | Lessons from real agent runs, anonymized |
