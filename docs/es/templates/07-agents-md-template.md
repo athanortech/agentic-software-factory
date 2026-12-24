@@ -19,6 +19,14 @@
 - Nunca guardes secretos (claves, tokens, contraseñas) en el repositorio.
 - Nunca subas datos personales reales. Los datos de prueba son sintéticos y están marcados como tales.
 
+## Código corto
+- Construye solo lo que pide el encargo, sin opciones ni funciones extra.
+- Antes de escribir algo nuevo, usa lo que ya existe: primero este repositorio, después la biblioteca propia del lenguaje y al final los paquetes ya instalados.
+- No agregues una dependencia para ahorrar unas pocas líneas.
+- No crees clases ni capas que se usan una sola vez.
+- Respeta la estructura de este repositorio y corrige la causa una sola vez, en el código compartido.
+- Código corto no significa menos protecciones: mantén tipos, validaciones, manejo de errores y pruebas.
+
 ## Rutas protegidas
 - `tests/acceptance/`, `.github/`, `scripts/` y la configuración de las pruebas
   (`conftest.py`, `pytest.ini`...) tienen como dueño al Líder humano.

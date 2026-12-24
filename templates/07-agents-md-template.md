@@ -19,6 +19,14 @@
 - Never store secrets (keys, tokens, passwords) in the repository.
 - Never commit real personal data. Test data is synthetic and marked as such.
 
+## Keep the code small
+- Build only what the assignment asks for, with no extra options or features.
+- Before writing something new, use what already exists: first this repository, then the language's own library, then the packages already installed.
+- Do not add a dependency to save a few lines.
+- Do not create classes or layers that are used only once.
+- Follow the structure of this repository, and fix a cause once, in the shared code.
+- Small code does not mean fewer safeguards: keep types, validation, error handling and tests.
+
 ## Protected paths
 - `tests/acceptance/`, `.github/`, `scripts/` and the test configuration
   (`conftest.py`, `pytest.ini`...) are owned by the Human Lead.
