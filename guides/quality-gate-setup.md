@@ -86,15 +86,17 @@ A gate that was never tested is only a promise. Open these test PRs with the age
 |---|---|
 | Break a function on purpose | "Tests" turns red |
 | Add `@pytest.mark.skip` to a test | "Skipped tests" turns red |
+| Commit an invented key: `API_KEY = "..."`, with 40 random letters and numbers | "Secrets" turns red |
 | Title a PR "changes" | "PR title" turns red |
 | Change a file in `tests/acceptance/` | It asks for the owner's review |
 | Merge with the agent's account, without approval | GitHub refuses: `gh pr merge <n>` returns an error |
 | Get an approval and then push another commit | The approval disappears |
 
-**Ready when:** the six attempts failed.
+**Ready when:** the seven attempts failed.
 
 ## What the gate does not do
 
+- It does not find every secret. gitleaks recognizes known formats and random-looking text, so it can miss a key with many repeated characters or a simple password.
 - It does not know whether the specification is right. That is decided in stages 1 to 4.
 - It does not detect a bad test. That is why the reviewer [breaks the code on purpose](../standards/03-testing.md).
 - It does not replace the security review [before release](../checklists/before-release.md).

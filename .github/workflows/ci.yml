@@ -266,4 +266,4 @@ jobs:
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
 
       - name: Scan the full history
-        run: /tmp/gitleaks git --redact --no-banner .
+        run: /tmp/gitleaks git --log-opts=HEAD --redact --no-banner .

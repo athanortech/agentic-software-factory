@@ -80,8 +80,10 @@ jobs:
             "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz"
           echo "${sha256}  /tmp/gitleaks.tar.gz" | sha256sum -c -
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
-      - name: Scan the full history
-        run: /tmp/gitleaks git --redact --no-banner .
+      # Without --log-opts=HEAD, gitleaks reads every branch, and a key in
+      # someone else's branch turns this pull request red.
+      - name: Scan the full history of this branch
+        run: /tmp/gitleaks git --log-opts=HEAD --redact --no-banner .
 
   static:
     name: ${{ matrix.control }}

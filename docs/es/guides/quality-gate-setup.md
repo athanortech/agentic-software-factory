@@ -86,15 +86,17 @@ Una puerta que nunca se probó es solo una promesa. Abre estos PR de prueba con 
 |---|---|
 | Romper una función a propósito | "Tests" queda en rojo |
 | Agregar `@pytest.mark.skip` a una prueba | "Skipped tests" queda en rojo |
+| Subir una clave inventada: `API_KEY = "..."`, con 40 letras y números al azar | "Secrets" queda en rojo |
 | Titular un PR "changes" | "PR title" queda en rojo |
 | Cambiar un archivo de `tests/acceptance/` | Pide la revisión del dueño |
 | Fusionar con la cuenta del agente, sin aprobación | GitHub se niega: `gh pr merge <n>` devuelve un error |
 | Obtener una aprobación y después subir otro commit | La aprobación desaparece |
 
-**Listo cuando:** los seis intentos fallaron.
+**Listo cuando:** los siete intentos fallaron.
 
 ## Qué no hace la puerta
 
+- No encuentra todos los secretos. gitleaks reconoce formatos conocidos y textos que parecen al azar, así que puede pasar por alto una clave con muchos caracteres repetidos o una contraseña simple.
 - No sabe si la especificación es correcta. Eso se decide en las etapas 1 a 4.
 - No detecta una mala prueba. Por eso el revisor [rompe el código a propósito](../standards/03-testing.md).
 - No reemplaza la revisión de seguridad [antes de lanzar](../checklists/before-release.md).
