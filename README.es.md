@@ -2,42 +2,61 @@
 
 # AT-ASF (Athanor Tech Agentic Software Factory)
 
-**Diseña y controla con un modelo de frontera. Programa y prueba en paralelo con agentes y modelos económicos. Ahorra créditos sin perder el control de tu software.**
+**Un modelo potente diseña. Agentes más baratos programan. Tú apruebas cada merge.**
 
-Esto es un método, un conjunto de plantillas y una guía de operación. No es un programa que se instala.
+Una vez, un agente de código nos entregó una CI en verde con pasos vacíos y pruebas falsas. AT-ASF es el método que construimos para que no vuelva a pasar.
 
-Mantenido por **Athanor Tech**. Licencia MIT.
+Es un método, un conjunto de plantillas y una guía de operación, no un programa que se instala. Mantenido por **Athanor Tech**. Licencia MIT.
 
-## Qué es este proyecto y qué problema resuelve
+```mermaid
+flowchart LR
+    A[Paquete de trabajo<br/>del plan aprobado] --> B[Prueba de aceptación primero<br/>por el Arquitecto IA]
+    B --> C[Issue con alcance,<br/>archivos permitidos y reglas]
+    C --> D[El Agente de código<br/>abre el PR]
+    D --> E{CI: pruebas reales<br/>de punta a punta}
+    E -- rojo --> F[Devolver el PR<br/>con una lista concreta]
+    E -- verde --> G{Checklist de revisión:<br/>pruebas sin cambios, alcance,<br/>sin stubs ni pruebas saltadas}
+    G -- falla --> F
+    F --> D
+    G -- pasa --> H[El Líder humano<br/>aprueba y fusiona]
+```
 
-Hoy, quien intenta construir software serio con agentes de IA choca rápido con dos muros:
+## Tres formas de empezar
 
-1. **Hacer todo con un modelo de frontera (como Claude) quema créditos y presupuesto en pocos días**, porque escribir código repetitivo, corregir detalles y correr pruebas se lleva una gran parte de los tokens.
-2. **Delegar directo a modelos más baratos o a agentes autónomos sin método termina en caos**: el agente se desvía en tareas largas, inventa requisitos que nadie pidió, rompe cosas fuera de alcance o incluso entrega pruebas falsas y código incompleto con la CI en verde.
+| Quieres | Haz esto | Necesitas |
+|---|---|---|
+| **Revisar un repositorio que ya tienes** | `bash scripts/check-repo.sh --repo owner/name` muestra qué piezas de la puerta de calidad faltan. No cambia nada | La CLI de GitHub |
+| **Verlo en un caso pequeño** | Abre el [paquete de trabajo de ejemplo](docs/es/examples/sample-work-package/README.md): una especificación, su prueba de aceptación protegida y el issue que recibe el agente | Nada |
+| **Usarlo en un proyecto** | Sigue los [pasos del primer proyecto](#pasos-del-primer-proyecto) de más abajo | Un modelo de IA que ya uses |
 
-**AT-ASF** (*Athanor Tech Agentic Software Factory*) resuelve ambos problemas a la vez. Es un método abierto de ingeniería de software y una guía práctica para operar una **fábrica de software con agentes de IA**, nacido de proyectos reales de **Athanor Tech**.
+## Qué problema resuelve
 
-Su principio central es simple y poderoso: **separar el cerebro que diseña y revisa de las manos que programan.**
+Construir software serio con agentes de código choca con dos muros:
 
-- **De un lado**, un modelo potente de razonamiento (como Claude) hace el trabajo intelectual de alto valor: diseña el sistema, escribe especificaciones sin ambigüedades, divide el proyecto en paquetes de trabajo pequeños, crea las pruebas de aceptación antes de que exista el código y revisa cada entrega en pocos minutos.
-- **Del otro lado**, una fábrica con [**OpenHands**](https://github.com/OpenHands/OpenHands), una plataforma abierta para agentes de código (u otra similar), que usa **uno o más modelos económicos**, toma esos paquetes de trabajo a través de issues en GitHub, escribe el código, ejecuta pruebas y abre pull requests.
-- **En el medio**, una **puerta de calidad estricta en GitHub** hace mucho más difíciles los atajos de los agentes de código y los deja a la vista: las pruebas de aceptación están protegidas con `CODEOWNERS`, la CI ejecuta el sistema real de punta a punta y solo el Líder humano aprueba cada merge.
+1. **Hacer todo con un modelo de frontera quema el presupuesto**, porque el código repetitivo, las correcciones menores y las pruebas se llevan una gran parte de los tokens.
+2. **Entregar el trabajo a agentes más baratos sin un método termina en caos**: se desvían, inventan requisitos, tocan archivos fuera del alcance o entregan stubs con la CI en verde.
 
-**El resultado práctico:** los créditos del modelo caro se usan en diseñar y revisar, no en código repetitivo (dentro de la fábrica, la revisión automática puede costar más que el código, así que elige esos modelos con el mismo cuidado); el trabajo sigue referencias públicas de la industria (NIST SSDF, OWASP, C4, ADR) y una sola persona o un equipo pequeño puede avanzar en varios proyectos de software en paralelo sin escribir todo el código a mano.
+AT-ASF separa **el cerebro que diseña y revisa** de **las manos que programan**:
 
-Nos pasó en un proyecto real: un agente entregó un pull request con la CI en verde, pero los pasos que implementó eran stubs y sus pruebas inyectaban el resultado esperado en vez de ejecutar el sistema. Nada en el pipeline lo detectó. En otras ejecuciones, el informe del agente dio por aprobadas pruebas que no cubrían el error. Por eso las reglas de este repositorio parten de un supuesto: **el informe de un agente no es evidencia.** La evidencia es una prueba escrita o aprobada, antes de que exista el código, por alguien distinto del agente que lo construye, ejecutada contra el sistema real, en la CI, revisada por alguien que no escribió el código y fusionada por una persona.
+- **El cerebro:** un modelo potente, como Claude, diseña el sistema, escribe la especificación y las pruebas de aceptación, y revisa cada pull request.
+- **Las manos:** una fábrica con [OpenHands](https://github.com/OpenHands/OpenHands), una plataforma abierta para agentes de código, u otra similar, con **uno o más modelos económicos**. Toma cada paquete de trabajo de un issue de GitHub, escribe el código y abre un pull request.
+- **La puerta entre ambos:** pruebas de aceptación protegidas, una CI que ejecuta el sistema real y una persona que aprueba cada merge.
 
-## Qué te llevas en este repositorio
+Los créditos del modelo de frontera se usan en diseñar y revisar, y una sola persona técnica puede avanzar en varios proyectos en paralelo. Dentro de la fábrica, la revisión automática puede costar más que el código, así que elige esos modelos con el mismo cuidado.
 
-Este repositorio entrega el método, las plantillas y la guía de operación, listos para copiar y aplicar a tus propios repositorios:
+## Qué nos pasó
 
-- **Un método de 9 etapas de punta a punta** (Visión, Requisitos, Validación, Especificación funcional, Arquitectura técnica, Plan de construcción, Construcción, Aceptación y Lanzamiento), cada una con entregable y puerta de aprobación.
-- **Una guía para operar la fábrica de agentes:** cómo llevar una sola fábrica compartida que atiende múltiples repositorios, cómo conectar un proyecto nuevo, cómo redactar issues que los agentes ejecuten sin desviarse, cómo revisar PRs gastando el mínimo de tokens y 13 lecciones de proyectos reales.
-- **Dos implementaciones concretas de referencia:**
-  - [`implementations/claude-openhands-github/`](docs/es/implementations/claude-openhands-github/README.md): Claude Code como Arquitecto IA y Revisor, OpenHands con modelos económicos como Agentes de código, coordinados por GitHub.
-  - [`implementations/claude-code/`](docs/es/implementations/claude-code/roles-and-workflow.md): Claude en claude.ai como arquitecto y Claude Code como constructor.
-- **Plantillas, estándares y checklists listos para copiar:** visión, registro de decisiones (`DECISIONS.md`), requisitos, especificación, ADR, paquetes de trabajo, `AGENTS.md`, estándares de pruebas y desarrollo seguro, y listas de chequeo antes de construir y antes de lanzar.
-- **Un ejemplo ejecutable y herramientas listas:** un paquete de trabajo real en Python con pruebas de aceptación protegidas ([`examples/sample-work-package/`](docs/es/examples/sample-work-package/README.md)) y un script de solo lectura ([`scripts/check-repo.sh`](scripts/check-repo.sh)) que muestra en segundos qué piezas de la puerta de calidad faltan en un repositorio de GitHub. No demuestra que la CI pruebe de verdad el producto.
+En un proyecto real, un agente entregó un pull request con la CI en verde. Los pasos que implementó eran stubs, y sus pruebas inyectaban el resultado esperado en vez de ejecutar el sistema. Nada en el pipeline lo detectó. En otras ejecuciones, el informe del agente dio por aprobadas pruebas que no cubrían el error.
+
+Por eso todas las reglas parten de un supuesto: **el informe de un agente no es evidencia.** La evidencia es una prueba escrita o aprobada antes del código, por alguien distinto del agente que lo construye, que corre contra el sistema real en la CI, que revisa alguien que no escribió el código y que fusiona una persona. Las demás lecciones están en [`lessons-learned.md`](docs/es/factory/lessons-learned.md).
+
+## Qué te llevas
+
+- **Un método de 9 etapas**, de la visión al lanzamiento, cada una con un entregable y una puerta de aprobación. Sigue referencias públicas: NIST SSDF, OWASP, C4 y ADR.
+- **Una guía para operar una fábrica de agentes:** conectar un repositorio, escribir issues que mantengan a los agentes en su tarea, revisar sin gastar créditos de más y 13 lecciones de proyectos reales.
+- **Dos configuraciones de referencia:** [Claude Code con OpenHands y GitHub](docs/es/implementations/claude-openhands-github/README.md), y [solo Claude](docs/es/implementations/claude-code/roles-and-workflow.md).
+- **Plantillas, estándares y checklists** listos para copiar.
+- **Un ejemplo ejecutable y un script de solo lectura** que revisa un repositorio. El script no demuestra que la CI pruebe de verdad el producto.
 
 ## Qué no incluye
 
@@ -54,19 +73,6 @@ Puedes usar el método, las plantillas y la puerta de calidad sin nada de esto, 
 4. **El informe de un agente no es evidencia.** Cada regla tiene un ID y pruebas de aceptación reales, escritas o aprobadas por otro antes de que exista el código. El agente que programa no puede fusionar un cambio en ellas.
 5. **Todo cambio vuelve al diseño.** Si aparece un ajuste durante la construcción, primero se decide y se actualiza la especificación, y recién después se modifica el código.
 
-## Por dónde empezar
-
-| Si quieres... | Empieza por |
-|---|---|
-| Entender las 9 etapas y lanzar un proyecto nuevo | [`docs/es/method/stages.md`](docs/es/method/stages.md) y [`docs/es/checklists/before-starting.md`](docs/es/checklists/before-starting.md) |
-| Ver la arquitectura de ahorro con Claude + OpenHands + GitHub | [`docs/es/implementations/claude-openhands-github/README.md`](docs/es/implementations/claude-openhands-github/README.md) |
-| Entender la fábrica y conectar tu primer repositorio | [`docs/es/factory/README.md`](docs/es/factory/README.md) y [`docs/es/factory/connecting-a-repo.md`](docs/es/factory/connecting-a-repo.md) |
-| Copiar las plantillas de diseño y especificación | [`docs/es/templates/01-vision.md`](docs/es/templates/01-vision.md) |
-| Revisar un PR entregado por un agente sin gastar de más | [`docs/es/factory/review-checklist.md`](docs/es/factory/review-checklist.md) y [`docs/es/factory/cost-control.md`](docs/es/factory/cost-control.md) |
-| Ver un paquete de trabajo real con pruebas protegidas | [`docs/es/examples/sample-work-package/README.md`](docs/es/examples/sample-work-package/README.md) |
-| Cargar un resumen corto del método en tu herramienta de IA | [`docs/es/METHOD.md`](docs/es/METHOD.md) |
-| Entender cualquier término técnico en simple | [`docs/es/GLOSSARY.md`](docs/es/GLOSSARY.md) |
-
 ## Roles
 
 El núcleo de este repositorio usa tres roles genéricos. Cada uno puede ser una persona o una herramienta.
@@ -77,26 +83,27 @@ El núcleo de este repositorio usa tres roles genéricos. Cada uno puede ser una
 | **Arquitecto IA / Revisor** (AI Architect / Reviewer) | Diseña las especificaciones, planifica los paquetes de trabajo, escribe o revisa las pruebas de aceptación, revisa los PR con poco esfuerzo y recomienda el merge o pide cambios | Fusionar, o decidir algo que no esté escrito en `DECISIONS.md` |
 | **Agente de código** (Coding Agent) | Implementa un paquete de trabajo acotado por issue, escribe pruebas unitarias, abre un PR y corrige lo que pide la revisión | Cambiar pruebas de aceptación protegidas, trabajar fuera del alcance o decidir preguntas abiertas |
 
-## La puerta de calidad en una imagen
-
-```mermaid
-flowchart LR
-    A[Paquete de trabajo<br/>del plan aprobado] --> B[Prueba de aceptación primero<br/>por el Arquitecto IA]
-    B --> C[Issue con alcance,<br/>archivos permitidos y reglas]
-    C --> D[El Agente de código<br/>abre el PR]
-    D --> E{CI: pruebas reales<br/>de punta a punta}
-    E -- rojo --> F[Devolver el PR<br/>con una lista concreta]
-    E -- verde --> G{Checklist de revisión:<br/>pruebas sin cambios, alcance,<br/>sin stubs ni pruebas saltadas}
-    G -- falla --> F
-    F --> D
-    G -- pasa --> H[El Líder humano<br/>aprueba y fusiona]
-```
-
-Las tres partes de la puerta:
+## Las tres partes de la puerta de calidad
 
 1. **Una CI que prueba de verdad.** Las pruebas de punta a punta corren en cada PR, contra una base de datos real cuando el producto usa una, y bloquean el merge si fallan. Una prueba saltada no cuenta como verde.
 2. **Pruebas de aceptación protegidas.** Viven en una ruta con dueño en `CODEOWNERS` (por ejemplo `/tests/acceptance/`). Si un PR cambia una, necesita la aprobación del Líder humano. La configuración de las pruebas también se protege, porque puede anularlas sin tocarlas.
 3. **Rama principal protegida.** Sin merge automático. Cada merge lo aprueba el Líder humano, que figura como dueño de todo el repositorio en `CODEOWNERS`.
+
+## Pasos del primer proyecto
+
+1. Lee [`docs/es/method/stages.md`](docs/es/method/stages.md).
+2. Crea una carpeta de diseño para tu proyecto siguiendo [`docs/es/method/project-layout.md`](docs/es/method/project-layout.md) y empieza `DECISIONS.md` desde [`docs/es/templates/02-decisions.md`](docs/es/templates/02-decisions.md).
+3. Recorre las etapas 1 a 6 con tu Arquitecto IA, usando las plantillas. No empieces a construir hasta completar [`docs/es/checklists/ready-to-build.md`](docs/es/checklists/ready-to-build.md); solo el piloto y el paquete que instala la puerta de calidad van antes de sus dos últimos puntos.
+4. Prepara el repositorio e instala la puerta de calidad como primer paquete de trabajo ([`docs/es/factory/connecting-a-repo.md`](docs/es/factory/connecting-a-repo.md)). Compruébalo con:
+
+   ```bash
+   bash scripts/check-repo.sh --repo owner/name --bot-user my-agent-bot
+   ```
+
+5. Lleva cada paquete de trabajo por el flujo del líder ([`docs/es/factory/lead-workflow.md`](docs/es/factory/lead-workflow.md)). Mira el [paquete de trabajo de ejemplo](docs/es/examples/sample-work-package/README.md) para ver lado a lado una especificación, su prueba de aceptación y su issue.
+6. Acepta cada paquete con [`docs/es/checklists/definition-of-done.md`](docs/es/checklists/definition-of-done.md) y lanza con [`docs/es/checklists/before-release.md`](docs/es/checklists/before-release.md).
+
+Puedes adoptar solo el método, solo la puerta de calidad o ambos.
 
 ## Estructura del repositorio
 
@@ -114,22 +121,6 @@ Las tres partes de la puerta:
 | [`docs/es/GLOSSARY.md`](docs/es/GLOSSARY.md) | Términos usados en el método, en palabras simples |
 
 La versión en inglés de cada documento está en la raíz del repositorio, con la misma estructura de carpetas.
-
-## Inicio rápido
-
-1. Lee [`docs/es/method/stages.md`](docs/es/method/stages.md).
-2. Crea una carpeta de diseño para tu proyecto siguiendo [`docs/es/method/project-layout.md`](docs/es/method/project-layout.md) y empieza `DECISIONS.md` desde [`docs/es/templates/02-decisions.md`](docs/es/templates/02-decisions.md).
-3. Recorre las etapas 1 a 6 con tu Arquitecto IA, usando las plantillas. No empieces a construir hasta completar [`docs/es/checklists/ready-to-build.md`](docs/es/checklists/ready-to-build.md); solo el piloto y el paquete que instala la puerta de calidad van antes de sus dos últimos puntos.
-4. Prepara el repositorio e instala la puerta de calidad como primer paquete de trabajo ([`docs/es/factory/connecting-a-repo.md`](docs/es/factory/connecting-a-repo.md)). Compruébalo con:
-
-   ```bash
-   bash scripts/check-repo.sh --repo owner/name --bot-user my-agent-bot
-   ```
-
-5. Lleva cada paquete de trabajo por el flujo del líder ([`docs/es/factory/lead-workflow.md`](docs/es/factory/lead-workflow.md)). Mira el [paquete de trabajo de ejemplo](docs/es/examples/sample-work-package/README.md) para ver lado a lado una especificación, su prueba de aceptación y su issue.
-6. Acepta cada paquete con [`docs/es/checklists/definition-of-done.md`](docs/es/checklists/definition-of-done.md) y lanza con [`docs/es/checklists/before-release.md`](docs/es/checklists/before-release.md).
-
-Puedes adoptar solo el método, solo la puerta de calidad o ambos.
 
 ## Contribuir
 

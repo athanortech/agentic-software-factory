@@ -21,7 +21,7 @@ El Líder humano aprueba cada merge. **El nivel del cambio decide cuánto se rev
 |---|---|---|---|
 | **Rutinario** | Documentación que no cambia reglas; textos; pruebas nuevas que no tocan las de aceptación; actualización menor de dependencias (PATCH) | CI en verde y lista de archivos | Una línea: qué cambió |
 | **Normal** | Funcionalidad ya especificada, sin tocar nada crítico | El checklist completo | Un resumen corto: qué hace, cómo se probó y qué riesgo queda |
-| **Crítico** | Accesos y permisos; secretos; datos personales; dinero; migraciones o borrado de datos; CI y despliegue; pruebas de aceptación existentes; configuración de las pruebas; reglas que el proyecto marca como críticas | Lee completo el diff crítico y prueba al menos un error a propósito. Lo hace una sesión que no escribió el cambio | Una explicación en lenguaje simple, qué pasa si falla y cómo volver atrás |
+| **Crítico** | Accesos y permisos; secretos; datos personales; dinero; migraciones o borrado de datos; CI y despliegue; pruebas de aceptación existentes; configuración de las pruebas; reglas que el proyecto marca como críticas | Lee completo el diff crítico y prueba al menos un error a propósito y un caso oculto. Lo hace una sesión que no escribió el cambio | Una explicación en lenguaje simple, qué pasa si falla y cómo volver atrás |
 
 **Cómo se decide el nivel**
 1. Lo decide **qué archivos toca** el cambio, no quién lo escribió ni su tamaño.

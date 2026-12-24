@@ -21,7 +21,7 @@ The Human Lead approves every merge. **The level of the change decides how much 
 |---|---|---|---|
 | **Routine** | Documentation that does not change rules; wording; new tests that do not touch acceptance tests; minor dependency updates (PATCH) | CI green and the file list | One line: what changed |
 | **Normal** | Features already specified, touching nothing critical | The full checklist | A short summary: what it does, how it was tested and what risk remains |
-| **Critical** | Access and permissions; secrets; personal data; money; data migrations or deletion; CI and deployment; existing acceptance tests; test configuration; rules the project marks as critical | Reads the whole critical diff and tries at least one deliberate error. Done by a session that did not write the change | An explanation in plain language, what happens if it fails and how to roll back |
+| **Critical** | Access and permissions; secrets; personal data; money; data migrations or deletion; CI and deployment; existing acceptance tests; test configuration; rules the project marks as critical | Reads the whole critical diff and tries at least one deliberate error and one hidden case. Done by a session that did not write the change | An explanation in plain language, what happens if it fails and how to roll back |
 
 **How the level is decided**
 1. **Which files the change touches** decides it, not who wrote it or how big it is.
