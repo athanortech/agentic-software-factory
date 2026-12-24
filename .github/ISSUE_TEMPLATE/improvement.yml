@@ -1,0 +1,59 @@
+name: Improvement proposal
+description: Propose an improvement to the method, a new reference implementation, a CI template, or an example.
+title: "[Improvement]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your interest in improving agentic-software-factory. Please describe one proposal per issue so it can be discussed and reviewed clearly.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of proposal
+      options:
+        - Method or standard improvement
+        - New reference implementation
+        - CI template
+        - New example
+        - Documentation clarity
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What is missing, unclear, or could work better today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the change and, if possible, which files it would affect.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional. Other approaches you considered and why you prefer this one.
+    validations:
+      required: false
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a pull request for this proposal.
+          required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This proposal does not include secrets, credentials, or personal data.
+          required: true

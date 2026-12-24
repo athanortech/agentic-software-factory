@@ -1,0 +1,15 @@
+# .github/CODEOWNERS
+# The Human Lead owns the Quality Gate paths. Replace @human-lead with the
+# GitHub user or team of the repository owner.
+
+# Every merge needs the Human Lead.
+*                    @human-lead
+
+# Critical paths, listed by name.
+/tests/acceptance/   @human-lead
+/.github/            @human-lead
+/scripts/            @human-lead
+
+# Test configuration: these files can skip every test without touching one.
+conftest.py          @human-lead
+pytest.ini           @human-lead

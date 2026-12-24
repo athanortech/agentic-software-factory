@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a broken link, a script bug, or an inaccuracy in the documentation.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve agentic-software-factory. Please do not report security vulnerabilities here; see the [security policy](https://github.com/athanortech/agentic-software-factory/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Broken link
+        - Script bug
+        - Documentation inaccuracy
+        - Example or template
+        - CI workflow
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language of the affected document
+      options:
+        - English
+        - Spanish
+        - Both
+        - Not applicable
+    validations:
+      required: false
+  - type: input
+    id: location
+    attributes:
+      label: File or page
+      description: Path of the affected file, for example scripts/check-repo.sh or standards/03-testing.md
+      placeholder: path/to/file.md
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the command you ran or the link you followed, if applicable.
+    validations:
+      required: false
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested fix
+      description: Optional. If you already know how to fix it, describe it here.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This report does not include secrets, credentials, or personal data.
+          required: true

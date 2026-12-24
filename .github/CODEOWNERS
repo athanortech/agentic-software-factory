@@ -1,0 +1,9 @@
+# .github/CODEOWNERS
+# The repository owner reviews changes to the Quality Gate paths:
+# CI workflows, repository configuration, scripts, the sample acceptance
+# tests and the security policy.
+
+/.github/                              @athanortech
+/scripts/                              @athanortech
+/examples/sample-work-package/tests/   @athanortech
+/SECURITY.md                           @athanortech
