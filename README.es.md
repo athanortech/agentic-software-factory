@@ -6,7 +6,7 @@
 
 Una vez, un agente de código nos entregó una CI en verde con pasos vacíos y pruebas falsas. AT-ASF es el método que construimos para que no vuelva a pasar.
 
-Es un método, un conjunto de plantillas y una guía de operación, no un programa que se instala. Mantenido por **Athanor Tech**. Licencia MIT.
+Es un método, un conjunto de plantillas y una guía de operación, no un programa que se instala. Creado por [Mingyar Silva Cornejo](https://www.linkedin.com/in/mingyar-silva-cornejo/) y mantenido por [Athanor Tech](https://www.athanortech.net). Licencia MIT.
 
 ```mermaid
 flowchart LR
@@ -132,6 +132,14 @@ La versión en inglés de cada documento está en la raíz del repositorio, con 
 ## Contribuir
 
 Queremos que esto mejore con personas que operan agentes de código en otras configuraciones: otros agentes, GitLab, otros sistemas de CI, otros lenguajes. [`docs/es/CONTRIBUTING.md`](docs/es/CONTRIBUTING.md) explica cómo hacerlo, con una lista de lo que buscamos. Las nuevas implementaciones de referencia, las plantillas de CI y las lecciones de ejecuciones reales de agentes son especialmente bienvenidas.
+
+## Autoría
+
+AT-ASF fue creado por **Mingyar Silva Cornejo** en **Athanor Tech**.
+
+- Mingyar Silva Cornejo: [LinkedIn](https://www.linkedin.com/in/mingyar-silva-cornejo/)
+- Web de AT-ASF: [athanortech.net/at-asf](https://www.athanortech.net/at-asf)
+- Athanor Tech: [athanortech.net](https://www.athanortech.net) · [LinkedIn](https://www.linkedin.com/company/athanor-tech-chile/)
 
 ## Licencia
 
