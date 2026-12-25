@@ -6,7 +6,7 @@
 
 A coding agent once gave us a green CI with empty steps and fake tests. AT-ASF is the method we built so that does not happen again.
 
-It is a method, a set of templates and an operating guide, not a program you install. Maintained by **Athanor Tech**. MIT licensed.
+It is a method, a set of templates and an operating guide, not a program you install. Created by [Mingyar Silva Cornejo](https://www.linkedin.com/in/mingyar-silva-cornejo/) and maintained by [Athanor Tech](https://www.athanortech.net). MIT licensed.
 
 ```mermaid
 flowchart LR
@@ -130,6 +130,14 @@ You can adopt only the method, only the Quality Gate, or both.
 ## Contributing
 
 We want this to get better with people who run coding agents in other setups: other agents, GitLab, other CI systems, other languages. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, with a list of what we are looking for. New reference implementations, CI templates and lessons from real agent runs are especially welcome.
+
+## About
+
+AT-ASF was created by **Mingyar Silva Cornejo** at **Athanor Tech**.
+
+- Mingyar Silva Cornejo: [LinkedIn](https://www.linkedin.com/in/mingyar-silva-cornejo/)
+- AT-ASF website: [athanortech.net/at-asf](https://www.athanortech.net/at-asf)
+- Athanor Tech: [athanortech.net](https://www.athanortech.net) · [LinkedIn](https://www.linkedin.com/company/athanor-tech-chile/)
 
 ## License
 
